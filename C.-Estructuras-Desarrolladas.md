@@ -5,37 +5,37 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
 
 
 
-void Pathlist::insert(int x, int y) {
+    void Pathlist::insert(int x, int y) {
         temporal = new Pathnode;
-    temporal->setPos(x, y);
-    if (counter == 0){
-        head = temporal;
-        tail = temporal;
-        temporal->setNext(nullptr);
-        counter++;
+        temporal->setPos(x, y);
+        if (counter == 0){
+            head = temporal;
+            tail = temporal;
+            temporal->setNext(nullptr);
+            counter++;
 
-    }else{
-        tail->setNext(temporal);
-        tail = temporal;
-        counter++;
+        }else{
+            tail->setNext(temporal);
+            tail = temporal;
+            counter++;
+        }
+
     }
 
-}
+    void Pathlist::remove() {
 
-void Pathlist::remove() {
+        temporal = head;
+        Pathnode *prev;
+        while (temporal->getNext() != nullptr){
+            prev =  temporal;
+            temporal = temporal->getNext();
+        }
+        prev->setNext(nullptr);
+        tail = prev;
+        counter--;
+        delete temporal;
 
-    temporal = head;
-    Pathnode *prev;
-    while (temporal->getNext() != nullptr){
-        prev =  temporal;
-        temporal = temporal->getNext();
     }
-    prev->setNext(nullptr);
-    tail = prev;
-    counter--;
-    delete temporal;
-
-}
 
 void Pathlist::show() {
     for (temporal = head; temporal != nullptr; temporal =  temporal->getNext()) {
