@@ -49,7 +49,7 @@ A continuación se muestra el constructor para un cromosoma de primera generaci�
 
 Para el cruce, se toman dos cromosomas y se calcula la mejor posición del cromosoma a partir del cual realizar el cruce de genes. A partir de dicho punto se intercambian los genes(bits) y se obtiene un nuevo Cromosoma. Es importante aclarar que si un hijo presenta un mismo gen más de una vez, su fitness será igual a cero. Esto se debe a que si se repiten genes es lo mimo que si se repitieran piezas en el puzzle.
 
-
+***
 
 # Backtracking
 
@@ -101,7 +101,8 @@ A continuación se muestra el análisis de algunas de las posiciones en la matri
                             memcpy(matrix, track.tail->matrix, sizeof(int) * 9 * 13);
                             track.remove();
                             Path(matrix, i, j);
-                        }
+                        }}
+
 
 
 
