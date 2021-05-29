@@ -57,7 +57,51 @@ Lo que busca el algoritmo es encontrar un posible camino desde un punto de parti
 
 La implementación de este se realizó mediante dos listas enlazadas, una en la cual se va almacenando el estado de la matriz después de cada iteración, donde al llegar a analizar una posición la cual no cuanta con salida, solicita a esta lista la última matiz almacenada y bajo esta se busca un nuevo camino por el cual llegar al punto final o de llegada, adicionalmente se cuenta con otra lista la cual va almacenando el camino que posteriormente se deberá mostrar en la parte grafica.
 
+Finalmente se cuanta con una matriz booleana, la cual representa en el caso de ser false el estado, una posición de no retorno o una posición la cual si se analiza no tendrá una salida:
+A continuación se muestra el análisis de algunas de las posiciones en la matriz, al igual que la llamada recursiva requerida para este análisis:
 
+
+
+
+    bool Backtracking::Path(int matrix[9][13], int i, int j) {
+
+        if (matrix[i+1][j] == 4 || matrix[i-1][j] == 4 || matrix[i][j+1] == 4 || matrix[i][j-1] == 4 ){
+            std::cout << "FOUND" << std::endl;
+            path.show();
+            founded = true;
+
+        }
+        else{
+            if (!founded){
+                if (counter == 0){
+                    matrix[i][j] = 1;
+                }
+                counter++;
+
+                // Top edge
+                if (i == 0 ){
+                    //TRC
+                    if (j == 12){
+
+                        if (matrix[i+1][j] == 0 && visited[i+1][j]){
+                            matrix[i+1][j] = 1;
+                            track.insert(matrix);
+                            path.insert(i+1, j);
+                            Path(matrix,i+1, j);
+
+                        }
+                        else if (matrix[i][j-1] == 0 && visited[i][j-1]){
+                            matrix[i][j-1] = 1;
+                            track.insert(matrix);
+                            path.insert(i, j-1);
+                            Path(matrix, i, j-1);
+                        }
+                        else{
+                            visited[i][j] = false;
+                            memcpy(matrix, track.tail->matrix, sizeof(int) * 9 * 13);
+                            track.remove();
+                            Path(matrix, i, j);
+                        }
 
 
 
