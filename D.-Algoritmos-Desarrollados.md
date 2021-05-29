@@ -48,3 +48,25 @@ A continuación se muestra el constructor para un cromosoma de primera generaci�
         }
 
 Para el cruce, se toman dos cromosomas y se calcula la mejor posición del cromosoma a partir del cual realizar el cruce de genes. A partir de dicho punto se intercambian los genes(bits) y se obtiene un nuevo Cromosoma. Es importante aclarar que si un hijo presenta un mismo gen más de una vez, su fitness será igual a cero. Esto se debe a que si se repiten genes es lo mimo que si se repitieran piezas en el puzzle.
+
+
+
+# Backtracking
+
+Lo que busca el algoritmo es encontrar un posible camino desde un punto de partida hasta uno de llegada, donde el primero de estos será siempre la posición en la que se encuentre la bola a la hora de realizar el análisis, por otra parte, el punto de llegada siempre será la cancha del jugador.
+
+La implementación de este se realizó mediante dos listas enlazadas, una en la cual se va almacenando el estado de la matriz después de cada iteración, donde al llegar a analizar una posición la cual no cuanta con salida, solicita a esta lista la última matiz almacenada y bajo esta se busca un nuevo camino por el cual llegar al punto final o de llegada, adicionalmente se cuenta con otra lista la cual va almacenando el camino que posteriormente se deberá mostrar en la parte grafica.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
