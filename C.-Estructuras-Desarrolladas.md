@@ -6,6 +6,7 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
 
 
     void Pathlist::insert(int x, int y) {
+
         temporal = new Pathnode;
         temporal->setPos(x, y);
         if (counter == 0){
@@ -37,11 +38,12 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
 
     }
 
-void Pathlist::show() {
-    for (temporal = head; temporal != nullptr; temporal =  temporal->getNext()) {
-        std::cout << temporal->getX();
-        std::cout << "<->";
-        std::cout << temporal->getY() << std::endl;
+    void Pathlist::show() {
+
+        for (temporal = head; temporal != nullptr; temporal =  temporal->getNext()) {
+            std::cout << temporal->getX();
+            std::cout << "<->";
+            std::cout << temporal->getY() << std::endl;
+        }
     }
-}
 
