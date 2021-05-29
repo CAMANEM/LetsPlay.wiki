@@ -1,4 +1,4 @@
-### Algoritmo Genético
+# Algoritmo Genético
 
 En el algoritmo genético cada cromosoma representa una posible solución para el orden de las piezas del rompecabezas de manera que se represente la imagen original. Entre más alto sea el fitness de un cromosoma, la solución estará más cerca de representar la imagen original. Para entender mejor el algoritmo, es recomendable comprender los siguientes conceptos:
 
@@ -7,11 +7,44 @@ En el algoritmo genético cada cromosoma representa una posible solución para e
 * Fitness: es propio de un Cromosoma y se calcula según qué tanto se parezca a la imagen original.
 * Población: es un conjunto de Cromosomas (individuos) de una determinada generación.
 
-El funcionamiento del algoritmo consiste en:
+El **funcionamiento** del algoritmo consiste en:
 1. Generar una población inicial con genes aleatorios.
 2. Cruzar los mejores individuos para obtener la siguiente generación y seleccionar al mejor individuo de cada generación.
 3. Repetir el paso dos hasta obtener un individuo con el mejor fitness posible.
 
 Para la generación de la población inicial, cada individuo se genera utilizando una lista con los genes que debe tener, estos genes se representan como numeros enteros y el orden en el que se coloquen determina la posición de las piezas del puzzle. Al colocar los genes del cromosoma se realiza un parseo para representar los valores con el menor número de bits posibles.
-¿Cómo se calcula el menor número de bits para representar un gen?
-Para esto se calcula la menor cantidad de bits 
+
+### ¿Cómo se calcula el menor número de bits para representar un gen?
+
+Para esto se calcula la menor cantidad de bits que se requieren para representar el número de piezas en los que en los que se dividió la imagen. Ej: si la imagen se dividió en 9 piezas, se calcula la cantidad de bits que se requieren para representar un 9. Esto permite ahorrar los bits que se desperdiciarían si se utilizara un numero entero (32) para cada gen.
+
+Ahora bien, el número de genes será igual al número de piezas.
+
+A continuación se muestra el constructor para un cromosoma de primera generación:
+
+     Chromosome::Chromosome(const int *_puzzle_size, const int *_total_bits, const int *_bits_per_gene) {
+    
+            genes.resize(*_total_bits);
+            int bit_position = *_total_bits-1;
+            std::vector<int> values;
+    
+            for (int i = 0; i < *_puzzle_size; i++) {
+                values.push_back(i);
+            }
+    
+            // Recorre cada gen(rango de bits) y elige un numero aleatorio para cada gen
+            for (int i = 0; i < *_puzzle_size; i++) {
+    
+                std::bitset<32> binary_number(randInt(&values) );
+    
+                // Escribe el numero aleatorio en el debido gen. Se va escribiendo de derecha a izquierda,
+                for (int j = *_bits_per_gene-1; 0 <= j; j--) {
+    
+                    genes.set(bit_position, binary_number[j]);
+                    bit_position--;
+                }
+            }
+            setFitness(_puzzle_size, _total_bits, _bits_per_gene);
+        }
+
+Para el cruce, se toman dos cromosomas y se calcula la mejor posición del cromosoma a partir del cual realizar el cruce de genes. A partir de dicho punto se intercambian los genes(bits) y se obtiene un nuevo Cromosoma. Es importante aclarar que si un hijo presenta un mismo gen más de una vez, su fitness será igual a cero. Esto se debe a que si se repiten genes es lo mimo que si se repitieran piezas en el puzzle.
