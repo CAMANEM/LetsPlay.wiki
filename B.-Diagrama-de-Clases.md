@@ -1,1 +1,1 @@
-.
+![](https://github.com/CAMANEM/LetsPlay/blob/main/Diagrama%20de%20clases%20proyecto%202.png)
