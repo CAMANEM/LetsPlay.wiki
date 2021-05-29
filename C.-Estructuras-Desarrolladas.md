@@ -5,6 +5,7 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
 
 
 
+
     void Pathlist::insert(int x, int y) {
 
         temporal = new Pathnode;
@@ -23,6 +24,7 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
 
     }
 
+
     void Pathlist::remove() {
 
         temporal = head;
@@ -37,6 +39,7 @@ En este caso cada nodo tiene un único enlace al siguiente nodo de la lista, est
         delete temporal;
 
     }
+
 
     void Pathlist::show() {
 
